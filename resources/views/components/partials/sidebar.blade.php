@@ -63,20 +63,19 @@
                 @endif
 
                 {{-- ROLE PASIEN --}}
-                @if (Auth::user()->role == 'pasien')
+                @if (request()->is('pasien*'))
                     <li class="nav-item">
                         <a href="{{ route('pasien.dashboard') }}" class="nav-link {{ request()->routeIs('pasien.dashboard') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-columns"></i>
                             <p>Dashboard Pasien</p>
                         </a>
                     </li>
-
                     <li class="nav-item">
-                        <a href="{{ route('pasien.daftar') }}" class="nav-link {{ request()->routeIs('pasien.daftar') ? 'active' : '' }}">
+                        <a href="{{ route('pasien.daftar.index') }}" class="nav-link {{ request()->routeIs('pasien.daftar') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-hospital-user"></i>
-                            <p>Daftar Poli</p>
+                            <p>Poli</p>
                         </a>
-                    </li>
+                </li>
                 @endif
 
                 {{-- ROLE DOKTER --}}
